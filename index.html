@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lorenzetti Consulting SRL — Société belge de développement logiciel et conseil en architecture applicative. Expertise Java, Spring Boot, Azure, Flutter.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Lorenzetti Consulting SRL">
+<meta property="og:description" content="Architecture applicative · Développement logiciel · Solutions cloud">
+<meta property="og:type" content="website">
+<title>Lorenzetti Consulting SRL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #1d1d1f;
+    --gray-dark: #3a3a3c;
+    --gray-mid: #6e6e73;
+    --gray-light: #aeaeb2;
+    --bg: #ffffff;
+    --bg-section: #f5f5f7;
+    --blue: #0071e3;
+    --blue-hover: #0077ed;
+    --font: -apple-system, 'SF Pro Display', BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--black);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ──────────── NAV ──────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    transition: background 0.3s;
+  }
+
+  .nav-logo {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--black);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--black);
+    text-decoration: none;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; }
+
+  .nav-cta {
+    font-size: 13px;
+    background: var(--blue);
+    color: #fff;
+    padding: 7px 16px;
+    border-radius: 980px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--blue-hover); }
+
+  /* ──────────── HERO ──────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    background: linear-gradient(180deg, #f5f5f7 0%, #ffffff 60%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,113,227,0.06) 0%, transparent 70%);
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    color: var(--black);
+    max-width: 820px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, #0071e3, #34c759);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 300;
+    color: var(--gray-mid);
+    max-width: 560px;
+    line-height: 1.5;
+    margin-top: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 980px;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--blue-hover); transform: scale(1.02); }
+
+  .btn-secondary {
+    color: var(--blue);
+    padding: 14px 28px;
+    border-radius: 980px;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1.5px solid rgba(0,113,227,0.4);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--blue);
+    background: rgba(0,113,227,0.04);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    animation: fadeIn 0.8s ease forwards 1.2s;
+  }
+
+  .hero-scroll span {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--gray-light);
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gray-light), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ──────────── EXPERTISE ──────────── */
+  .section {
+    padding: 100px 24px;
+  }
+
+  .section-alt { background: var(--bg-section); }
+
+  .section-inner {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--black);
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  .expertise-card {
+    background: #fff;
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+
+  .section-alt .expertise-card { background: #fff; }
+  .expertise-card:hover { background: #fafafa; }
+
+  .expertise-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  .icon-blue { background: rgba(0,113,227,0.08); color: #0071e3; }
+  .icon-green { background: rgba(52,199,89,0.1); color: #248a3d; }
+  .icon-purple { background: rgba(175,82,222,0.08); color: #8e44ad; }
+  .icon-orange { background: rgba(255,159,10,0.1); color: #b36200; }
+
+  .expertise-card h3 {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .expertise-card p {
+    font-size: 15px;
+    color: var(--gray-mid);
+    line-height: 1.6;
+  }
+
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 980px;
+    background: var(--bg-section);
+    color: var(--gray-dark);
+    letter-spacing: 0.01em;
+  }
+
+  /* ──────────── PORTFOLIO ──────────── */
+  #portfolio .section-inner {
+    max-width: 1100px;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .app-card {
+    background: var(--bg-section);
+    border-radius: 20px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .app-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.6);
+    pointer-events: none;
+  }
+
+  .app-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+
+  .app-card.coming-soon {
+    opacity: 0.65;
+  }
+
+  .app-card.coming-soon:hover {
+    transform: none;
+    box-shadow: none;
+    cursor: default;
+  }
+
+  .app-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 980px;
+    margin-bottom: 20px;
+  }
+
+  .badge-live { background: rgba(52,199,89,0.12); color: #1a7a32; }
+  .badge-soon { background: rgba(174,174,178,0.2); color: var(--gray-mid); }
+  .badge-beta { background: rgba(0,113,227,0.1); color: var(--blue); }
+
+  .app-icon {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+
+  .app-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+
+  .app-card p {
+    font-size: 15px;
+    color: var(--gray-mid);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .app-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .app-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--blue);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: gap 0.2s;
+  }
+
+  .app-link:hover { gap: 10px; }
+
+  /* Portfolio — accent backgrounds */
+  .card-alpha { background: linear-gradient(135deg, #0d0d1a 0%, #0a1628 100%); }
+  .card-alpha h3, .card-alpha p { color: #fff; }
+  .card-alpha p { opacity: 0.7; }
+  .card-alpha .tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+  .card-alpha .app-link { color: #5ac8fa; }
+  .card-alpha .badge-live { background: rgba(52,199,89,0.2); color: #34c759; }
+
+  /* ──────────── À PROPOS ──────────── */
+  .about-flex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-text h2 {
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 24px;
+  }
+
+  .about-text p {
+    font-size: 17px;
+    color: var(--gray-mid);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .company-info {
+    background: var(--bg-section);
+    border-radius: 18px;
+    padding: 28px 32px;
+  }
+
+  .company-info h4 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    margin-bottom: 20px;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-label {
+    font-size: 13px;
+    color: var(--gray-light);
+    min-width: 110px;
+    flex-shrink: 0;
+  }
+
+  .info-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--black);
+  }
+
+  /* ──────────── CONTACT ──────────── */
+  .contact-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .contact-inner h2 {
+    font-size: clamp(32px, 4.5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+  }
+
+  .contact-inner p {
+    font-size: 19px;
+    color: var(--gray-mid);
+    margin-bottom: 40px;
+    line-height: 1.5;
+  }
+
+  .contact-email {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--blue);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .contact-email:hover { border-color: var(--blue); }
+
+  /* ──────────── FOOTER ──────────── */
+  footer {
+    background: #f5f5f7;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    padding: 40px 24px;
+  }
+
+  .footer-inner {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    margin-bottom: 28px;
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    color: var(--gray-mid);
+    margin-top: 10px;
+    line-height: 1.6;
+    max-width: 260px;
+  }
+
+  .footer-col h5 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+    margin-bottom: 14px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .footer-col a {
+    font-size: 13px;
+    color: var(--gray-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--black); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p {
+    font-size: 12px;
+    color: var(--gray-light);
+  }
+
+  .footer-legal-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+
+  .footer-legal-links a {
+    font-size: 12px;
+    color: var(--gray-light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-legal-links a:hover { color: var(--gray-mid); }
+
+  /* ──────────── COOKIE BANNER ──────────── */
+  #cookie-banner {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 999;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(0,0,0,0.08);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  #cookie-banner.hidden { display: none; }
+
+  #cookie-banner p {
+    font-size: 14px;
+    color: var(--gray-dark);
+    max-width: 700px;
+    line-height: 1.5;
+  }
+
+  #cookie-banner a {
+    color: var(--blue);
+    text-decoration: underline;
+  }
+
+  .cookie-btns {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  .cookie-accept {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 980px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: var(--font);
+  }
+
+  .cookie-accept:hover { background: var(--blue-hover); }
+
+  .cookie-refuse {
+    background: transparent;
+    color: var(--gray-mid);
+    border: 1px solid rgba(0,0,0,0.18);
+    padding: 10px 22px;
+    border-radius: 980px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    font-family: var(--font);
+  }
+
+  .cookie-refuse:hover { border-color: var(--gray-mid); }
+
+  /* ──────────── MODALS LÉGAUX ──────────── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.4);
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: #fff;
+    border-radius: 20px;
+    padding: 44px 48px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .modal h2 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+  }
+
+  .modal h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 24px 0 10px;
+  }
+
+  .modal p, .modal li {
+    font-size: 14px;
+    color: var(--gray-dark);
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .modal ul { padding-left: 20px; margin-bottom: 8px; }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--bg-section);
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-mid);
+    font-family: var(--font);
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: #e8e8ed; }
+
+  /* ──────────── ANIMATIONS ──────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ──────────── RESPONSIVE ──────────── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+
+    .about-flex {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .footer-top {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVIGATION ══════════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Lorenzetti Consulting</a>
+  <ul class="nav-links">
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Nous contacter</a>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">Architecture · Développement · Innovation</div>
+  <h1>Transformez vos idées en <em>solutions logicielles</em> robustes.</h1>
+  <p class="hero-sub">Conseil en architecture applicative et développement sur mesure. Expertise Java, Spring Boot, Azure et mobile.</p>
+  <div class="hero-btns">
+    <a href="#portfolio" class="btn-primary">Voir le portfolio</a>
+    <a href="#contact" class="btn-secondary">Nous écrire</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Découvrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════ EXPERTISE ══════════════ -->
+<section class="section" id="expertise">
+  <div class="section-inner">
+    <div class="section-label reveal">Domaines d'expertise</div>
+    <h2 class="section-title reveal">Une maîtrise technique de bout en bout.</h2>
+    <div class="expertise-grid reveal">
+      <div class="expertise-card">
+        <div class="expertise-icon icon-blue">⚙️</div>
+        <h3>Architecture applicative</h3>
+        <p>Conception de systèmes scalables et maintenables. Clean Architecture, DDD, CQRS, microservices.</p>
+        <div class="tech-tags">
+          <span class="tag">Cloud</span>
+          <span class="tag">DDD</span>
+          <span class="tag">CQRS</span>
+          <span class="tag">Microservices</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon icon-green">☕</div>
+        <h3>Développement Java / Spring</h3>
+        <p>APIs robustes avec Java 21 et Spring Boot 3. Performance, sécurité et bonnes pratiques au cœur de chaque livraison.</p>
+        <div class="tech-tags">
+          <span class="tag">Java 21</span>
+          <span class="tag">Spring Boot 3</span>
+          <span class="tag">Hibernate</span>
+          <span class="tag">REST</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon icon-purple">☁️</div>
+        <h3>Cloud Azure</h3>
+        <p>Déploiement, monitoring et optimisation sur Azure. Infrastructure as Code, CI/CD, sécurité cloud-native.</p>
+        <div class="tech-tags">
+          <span class="tag">Cloud</span>
+          <span class="tag">AKS</span>
+          <span class="tag">CI/CD</span>
+          <span class="tag">DevOps</span>
+        </div>
+      </div>
+      <div class="expertise-card">
+        <div class="expertise-icon icon-orange">📱</div>
+        <h3>Développement mobile</h3>
+        <p>Applications cross-platform avec Flutter. Une seule base de code pour iOS et Android, des interfaces natives et fluides.</p>
+        <div class="tech-tags">
+          <span class="tag">Flutter</span>
+          <span class="tag">Dart</span>
+          <span class="tag">iOS</span>
+          <span class="tag">Android</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PORTFOLIO ══════════════ -->
+<section class="section section-alt" id="portfolio">
+  <div class="section-inner">
+    <div class="section-label reveal">Réalisations</div>
+    <h2 class="section-title reveal">Des produits conçus pour durer.</h2>
+
+    <div class="portfolio-grid reveal">
+
+      <!-- ═══ Alpha-Radar (coming soon) ═══ -->
+
+      <div class="app-card coming-soon">
+        <div class="app-badge badge-soon">Bientôt disponible</div>
+        <div class="app-icon" style="background: rgba(52,199,89,0.1);">🛒</div>
+        <h3>Alpha-Radar</h3>
+        <p>Outil d'intelligence d'investissement inspiré de Palantir. Analyse multi-axes (Momentum, Valorisation, Risque, Macro) avec scoring composite en temps réel.</p>
+        <div class="app-tech">
+          <span class="tag">Flutter</span>
+          <span class="tag">Dart</span>
+          <span class="tag">Spring Boot</span>
+        </div>
+      </div>
+
+      <!-- ═══ Smart Shopping (coming soon) ═══ -->
+      <div class="app-card coming-soon">
+        <div class="app-badge badge-soon">Bientôt disponible</div>
+        <div class="app-icon" style="background: rgba(52,199,89,0.1);">🛒</div>
+        <h3>Smart Shopping</h3>
+        <p>Application mobile intelligente de gestion de listes de courses. Suggestions contextuelles, partage familial et suivi des dépenses intégrés.</p>
+        <div class="app-tech">
+          <span class="tag">Flutter</span>
+          <span class="tag">Dart</span>
+          <span class="tag">Spring Boot</span>
+        </div>
+      </div>
+
+      <!-- ═══ Fit Track (coming soon) ═══ -->
+      <div class="app-card coming-soon">
+        <div class="app-badge badge-soon">Bientôt disponible</div>
+        <div class="app-icon" style="background: rgba(175,82,222,0.1);">🏋️</div>
+        <h3>Fit Track</h3>
+        <p>Application fitness cross-platform pour le suivi d'entraînements, programmes personnalisés et analyse de progression corporelle.</p>
+        <div class="app-tech">
+          <span class="tag">Flutter</span>
+          <span class="tag">Dart</span>
+          <span class="tag">Azure</span>
+        </div>
+      </div>
+      <!-- ADD_APP_END -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ À PROPOS ══════════════ -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="about-flex">
+      <div class="about-text reveal">
+        <div class="section-label">À propos</div>
+        <h2>17 ans d'expertise au service de votre ambition.</h2>
+        <p>Lorenzetti Consulting est une société de conseil en développement logiciel basée à Ghlin, en Belgique. Nous accompagnons des entreprises dans la conception, le développement et l'architecture de solutions applicatives modernes.</p>
+        <p>Notre positionnement : une expertise de haut niveau, une approche rigoureuse et un engagement total envers la qualité et la pérennité des livrables.</p>
+        <a href="#contact" class="btn-primary" style="margin-top: 24px; display: inline-block;">Travailler ensemble</a>
+      </div>
+      <div class="company-info reveal">
+        <h4>Informations société</h4>
+        <div class="info-row">
+          <span class="info-label">Forme juridique</span>
+          <span class="info-value">SRL (Société à Responsabilité Limitée)</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">N° BCE</span>
+          <span class="info-value">0713.903.370</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Siège social</span>
+          <span class="info-value">Avenue de la Libération 47, 7011 Ghlin, Belgique</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Fondation</span>
+          <span class="info-value">Belgique</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Activité</span>
+          <span class="info-value">Conseil en systèmes informatiques</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Données BCE</span>
+          <span class="info-value"><a href="https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html" target="_blank" rel="noopener noreferrer" style="color: var(--blue); text-decoration: none;">Consulter en ligne ↗</a></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ CONTACT ══════════════ -->
+<section class="section section-alt" id="contact">
+  <div class="contact-inner">
+    <div class="section-label reveal">Contact</div>
+    <h2 class="reveal">Parlons de votre projet.</h2>
+    <p class="reveal">Une idée, un projet, un défi technique ? Écrivez-nous, nous vous répondons sous 48h ouvrables.</p>
+    <a href="mailto:emmanuel@lorenzetti-consulting.com" class="contact-email reveal">emmanuel@lorenzetti-consulting.com</a>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <strong style="font-size: 15px; font-weight: 600;">Lorenzetti Consulting SRL</strong>
+        <p>Architecture applicative et développement logiciel sur mesure. Belgique &amp; Europe.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigation</h5>
+        <ul>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#" onclick="openModal('modal-mentions');return false;">Mentions légales</a></li>
+          <li><a href="#" onclick="openModal('modal-privacy');return false;">Politique de confidentialité</a></li>
+          <li><a href="#" onclick="openModal('modal-cookies');return false;">Politique cookies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Liens utiles</h5>
+        <ul>
+          <li><a href="https://kbopub.economie.fgov.be" target="_blank" rel="noopener">BCE Belgique</a></li>
+          <li><a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener">APD Belgique</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Lorenzetti Consulting SRL · BCE 0713.903.370 · Tous droits réservés</p>
+      <ul class="footer-legal-links">
+        <li><a href="#" onclick="openModal('modal-mentions');return false;">Mentions légales</a></li>
+        <li><a href="#" onclick="openModal('modal-privacy');return false;">Confidentialité</a></li>
+        <li><a href="#" onclick="openModal('modal-cookies');return false;">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════ COOKIE BANNER ══════════════ -->
+<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Consentement aux cookies">
+  <p>
+    Ce site utilise uniquement des cookies techniques nécessaires à son fonctionnement. Aucune donnée n'est transmise à des tiers à des fins publicitaires.
+    <a href="#" onclick="openModal('modal-cookies');return false;">En savoir plus</a>
+  </p>
+  <div class="cookie-btns">
+    <button class="cookie-refuse" onclick="closeCookieBanner()">Refuser les non-essentiels</button>
+    <button class="cookie-accept" onclick="acceptCookies()">Accepter</button>
+  </div>
+</div>
+
+<!-- ══════════════ MODAL — MENTIONS LÉGALES ══════════════ -->
+<div class="modal-overlay" id="modal-mentions" role="dialog" aria-modal="true" aria-labelledby="mentions-title">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-mentions')" aria-label="Fermer">×</button>
+    <h2 id="mentions-title">Mentions légales</h2>
+    <h3>Éditeur du site</h3>
+    <p><strong>Lorenzetti Consulting SRL</strong><br>
+    Avenue de la Libération 47, 7011 Ghlin, Belgique<br>
+    Numéro BCE : 0713.903.370<br>
+    E-mail : emmanuel@lorenzetti-consulting.be</p>
+    <h3>Forme juridique</h3>
+    <p>Société à Responsabilité Limitée (SRL) de droit belge, immatriculée à la Banque-Carrefour des Entreprises.</p>
+    <h3>Activité</h3>
+    <p>Conseil en systèmes et logiciels informatiques.</p>
+    <h3>Hébergement</h3>
+    <p>Ce site est hébergé sur Cloud fare. Microsoft Ireland Operations Ltd, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irlande.</p>
+    <h3>Propriété intellectuelle</h3>
+    <p>L'ensemble des contenus de ce site (textes, images, logotypes, code) est protégé par le droit d'auteur belge et européen. Toute reproduction, même partielle, sans autorisation écrite préalable est interdite.</p>
+    <h3>Responsabilité</h3>
+    <p>Lorenzetti Consulting SRL s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur ce site. Elle décline toute responsabilité en cas d'inexactitude, d'omission ou d'interruption de service.</p>
+    <h3>Droit applicable</h3>
+    <p>Le présent site et ses mentions légales sont soumis au droit belge. En cas de litige, les tribunaux de l'arrondissement judiciaire compétent en Belgique seront seuls compétents.</p>
+  </div>
+</div>
+
+<!-- ══════════════ MODAL — POLITIQUE DE CONFIDENTIALITÉ ══════════════ -->
+<div class="modal-overlay" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-privacy')" aria-label="Fermer">×</button>
+    <h2 id="privacy-title">Politique de confidentialité</h2>
+    <p>Conformément au Règlement Général sur la Protection des Données (RGPD — UE 2016/679) et à la loi belge du 30 juillet 2018, Lorenzetti Consulting SRL s'engage à protéger vos données personnelles.</p>
+    <h3>Responsable du traitement</h3>
+    <p>Lorenzetti Consulting SRL, Avenue de la Libération 47, 7011 Ghlin — emmanuel@lorenzetti-consulting.be</p>
+    <h3>Données collectées</h3>
+    <p>Ce site ne collecte aucune donnée personnelle de manière automatique. Les seules données traitées sont celles que vous transmettez volontairement par e-mail (nom, adresse e-mail, contenu du message).</p>
+    <h3>Finalités et base légale</h3>
+    <ul>
+      <li>Traitement des demandes de contact et devis (intérêt légitime / contrat — Art. 6.1.b RGPD)</li>
+      <li>Respect des obligations légales et comptables (Art. 6.1.c RGPD)</li>
+    </ul>
+    <h3>Conservation des données</h3>
+    <p>Les données de contact sont conservées 3 ans à compter du dernier échange. Les données comptables sont conservées 7 ans conformément au droit belge.</p>
+    <h3>Transferts hors UE</h3>
+    <p>Aucun transfert de données vers des pays tiers n'est effectué sans garanties appropriées.</p>
+    <h3>Vos droits</h3>
+    <p>Vous disposez des droits d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité (Art. 15 à 22 RGPD). Demande à adresser à : emmanuel@lorenzetti-consulting.be</p>
+    <p>En cas de litige non résolu, vous pouvez introduire une réclamation auprès de l'<strong>Autorité de Protection des Données (APD)</strong> — <a href="https://www.autoriteprotectiondonnees.be" target="_blank" rel="noopener" style="color: var(--blue);">www.autoriteprotectiondonnees.be</a></p>
+    <h3>Mise à jour</h3>
+    <p>Dernière révision : mai 2025.</p>
+  </div>
+</div>
+
+<!-- ══════════════ MODAL — POLITIQUE COOKIES ══════════════ -->
+<div class="modal-overlay" id="modal-cookies" role="dialog" aria-modal="true" aria-labelledby="cookies-title">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-cookies')" aria-label="Fermer">×</button>
+    <h2 id="cookies-title">Politique de gestion des cookies</h2>
+    <p>Conformément à la directive ePrivacy (2002/58/CE) transposée en droit belge, et au RGPD, voici la politique cookies de Lorenzetti Consulting SRL.</p>
+    <h3>Cookies utilisés</h3>
+    <p>Ce site utilise exclusivement un cookie technique de session (<code>lc_cookie_consent</code>) pour mémoriser votre consentement. Aucun cookie publicitaire, analytique tiers ou de traçage n'est déposé.</p>
+    <h3>Cookie de consentement</h3>
+    <ul>
+      <li><strong>Nom</strong> : lc_cookie_consent</li>
+      <li><strong>Durée</strong> : 13 mois</li>
+      <li><strong>Finalité</strong> : Mémoriser votre choix relatif aux cookies</li>
+      <li><strong>Type</strong> : Strictement nécessaire (ne nécessite pas de consentement)</li>
+    </ul>
+    <h3>Retrait du consentement</h3>
+    <p>Vous pouvez à tout moment supprimer les cookies via les paramètres de votre navigateur ou en effaçant les données de site. Sur Chrome : Paramètres → Confidentialité → Cookies. Sur Firefox : Options → Vie privée → Cookies.</p>
+    <h3>Base légale</h3>
+    <p>L'utilisation de cookies strictement nécessaires repose sur l'intérêt légitime de l'opérateur (Art. 6.1.f RGPD). Aucun autre cookie n'est déposé sans consentement explicite préalable.</p>
+  </div>
+</div>
+
+
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ── Scroll reveal ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Cookie banner ──
+  function acceptCookies() {
+    localStorage.setItem('lc_cookie_consent', 'accepted');
+    document.getElementById('cookie-banner').classList.add('hidden');
+  }
+
+  function closeCookieBanner() {
+    localStorage.setItem('lc_cookie_consent', 'refused');
+    document.getElementById('cookie-banner').classList.add('hidden');
+  }
+
+  if (localStorage.getItem('lc_cookie_consent')) {
+    document.getElementById('cookie-banner').classList.add('hidden');
+  }
+
+  // ── Modals ──
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal(overlay.id);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+    }
+  });
+
+  // ── Navbar scroll opacity ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.background = window.scrollY > 10
+      ? 'rgba(255,255,255,0.92)'
+      : 'rgba(255,255,255,0.85)';
+  });
+</script>
+</body>
+</html>

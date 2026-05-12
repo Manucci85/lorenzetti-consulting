@@ -1,0 +1,53 @@
+<!-- ══════════════ GUIDE DÉVELOPPEUR ══════════════ -->
+<!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║         GUIDE : AJOUTER UNE APPLICATION AU PORTFOLIO           ║
+  ╠══════════════════════════════════════════════════════════════════╣
+  ║                                                                  ║
+  ║  1. Localisez la section entre ADD_APP_START et ADD_APP_END     ║
+  ║     dans le code HTML (portfolio-grid).                          ║
+  ║                                                                  ║
+  ║  2. Copiez ce bloc template et collez-le avant ADD_APP_END :    ║
+  ║                                                                  ║
+  ║  <div class="app-card">                                         ║
+  ║    <div class="app-badge badge-live">● En ligne</div>           ║
+  ║    <!-- Statuts dispo: badge-live / badge-soon / badge-beta --> ║
+║    <div class="app-icon" style="background: rgba(R,G,B,0.1)">  ║
+  ║      🎯  <!-- Choisir un emoji représentatif -->                ║
+  ║    </div>                                                        ║
+║    <h3>Nom de l'application</h3>                                ║
+║    <p>Description courte (2-3 lignes max).</p>                  ║
+║    <div class="app-tech">                                        ║
+  ║      <span class="tag">Tech 1</span>                             ║
+  ║      <span class="tag">Tech 2</span>                             ║
+  ║    </div>                                                        ║
+║    <a href="URL" class="app-link">Découvrir ↗</a>              ║
+║    <!-- Supprimer la ligne app-link si pas encore en ligne -->  ║
+║  </div>                                                          ║
+║                                                                  ║
+║  3. Pour une carte sombre (style Alpha-Radar) :                  ║
+║     Ajoutez la classe "card-alpha" à l'élément .app-card        ║
+║                                                                  ║
+║  4. Pour retirer le badge "coming soon" :                        ║
+║     - Remplacez "coming-soon" par "" dans la classe             ║
+║     - Changez badge-soon → badge-live ou badge-beta             ║
+║     - Ajoutez le lien app-link                                   ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+-->
+
+ <!-- ═══ Alpha-Radar ═══ -->
+      <!-- ADD_APP_START: Pour ajouter une application, dupliquez un bloc .app-card ci-dessous et adaptez le contenu. Voir le guide en bas de page. -->
+      <div class="app-card card-alpha">
+        <div class="app-badge badge-live">● En ligne</div>
+        <div class="app-icon" style="background: rgba(0,113,227,0.2);">📡</div>
+        <h3>Alpha-Radar</h3>
+        <p>Outil d'intelligence d'investissement inspiré de Palantir. Analyse multi-axes (Momentum, Valorisation, Risque, Macro) avec scoring composite en temps réel.</p>
+        <div class="app-tech">
+          <span class="tag">TypeScript</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Azure</span>
+          <span class="tag">Financial APIs</span>
+        </div>
+        <a href="#" class="app-link">Découvrir ↗</a>
+      </div>
